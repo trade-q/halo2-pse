@@ -18,34 +18,16 @@ documentation = "https://docs.rs/halo2_proofs"
 readme = "README.md"
 categories = ["cryptography"]
 keywords = ["halo", "proofs", "zkp", "zkSNARKs"]
+# We only consume this vendored fork as a library (see engine-zk/Cargo.toml).
+# Upstream's own examples/benches/tests aren't part of our build and shouldn't
+# be swept into our workspace's `--all-targets`/`-D warnings` clippy gate.
+autobenches = false
+autoexamples = false
+autotests = false
 
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs", "--html-in-header", "katex-header.html"]
-
-[[bench]]
-name = "arithmetic"
-harness = false
-
-[[bench]]
-name = "commit_zk"
-harness = false
-
-[[bench]]
-name = "hashtocurve"
-harness = false
-
-[[bench]]
-name = "plonk"
-harness = false
-
-[[bench]]
-name = "dev_lookup"
-harness = false
-
-[[bench]]
-name = "fft"
-harness = false
 
 [dependencies]
 backtrace = { version = "0.3", optional = true }
@@ -94,7 +76,3 @@ circuit-params = []
 
 [lib]
 bench = false
-
-[[example]]
-name = "circuit-layout"
-required-features = ["test-dev-graph"]
